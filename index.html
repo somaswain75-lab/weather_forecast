@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Weather Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌦 Weather Dashboard</h1>
+
+<form method="POST">
+
+<input type="text" name="city" placeholder="Enter city name" required>
+
+<button type="submit">Search</button>
+
+</form>
+
+{% if error %}
+
+<p class="error">{{ error }}</p>
+
+{% endif %}
+
+{% if forecast %}
+
+<div class="forecast">
+
+{% for f in forecast %}
+
+<div class="card">
+
+<h3>{{ f.time }}</h3>
+
+<img src="http://openweathermap.org/img/wn/{{ f.icon }}@2x.png">
+
+<p class="temp">{{ f.temp }}°C</p>
+
+<p>{{ f.desc }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
